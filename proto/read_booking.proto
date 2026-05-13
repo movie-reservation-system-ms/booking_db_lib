@@ -1,0 +1,62 @@
+
+syntax = "proto3";
+
+package booking_service.read;
+
+option go_package = "github.com/movie-reservation-system-ms/booking_db_lib/;booking_model";
+
+import "booking.proto";
+
+service ReadBooking {
+  rpc GetBookingByUserId (GetBookingsRequest) returns (GetBookingsResponse);
+  rpc GetBookingByIdAndUserId (GetBookingByIdRequest) returns (GetBookingByIdResponse);
+}
+// Request for fetching all bookings
+message GetBookingsRequest {
+
+  // User identifier
+  //
+  // Usually injected internally from auth context.
+  optional string user_id = 1;
+
+  // Pagination limit
+  uint32 limit = 2;
+
+  // Pagination offset
+  uint32 offset = 3;
+}
+
+// Response containing booking list
+message GetBookingsResponse {
+
+  // List of bookings
+  repeated booking_service.model.Booking bookings = 1;
+
+  // Total available records
+  uint64 total = 2;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Get Booking By ID
+|--------------------------------------------------------------------------
+*/
+
+// Request for fetching single booking
+message GetBookingByIdRequest {
+
+  // Booking identifier
+  string booking_id = 1;
+
+  // User identifier
+  //
+  // Usually injected internally from auth context.
+  optional string user_id = 2;
+}
+
+// Response containing booking details
+message GetBookingByIdResponse {
+
+  // Booking entity
+  booking_service.model.Booking booking = 1;
+}
