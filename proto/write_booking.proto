@@ -2,18 +2,22 @@ syntax = "proto3";
 
 package booking_service.write;
 
-option go_package = "github.com/movie-reservation-system-ms/booking_db_lib/;booking_model";
-
 import "booking.proto";
 import "google/protobuf/empty.proto";
 
+option go_package = "github.com/movie-reservation-system-ms/booking_db_lib/;booking_model";
+
 service WriteBooking {
-  rpc CreateBooking (booking_service.model.Booking) returns (google.protobuf.Empty);
-  rpc UpdateBooking (booking_service.model.Booking) returns (google.protobuf.Empty);
+  rpc CreateBookingRequest(booking_service.model.Booking)
+      returns (google.protobuf.Empty);
+  rpc CancelBookingRequest(booking_service.model.Booking)
+      returns (google.protobuf.Empty);
 }
 
+message CreateBookingRequest { booking_service.model.Booking booking = 1; }
 
-message CancelBooking {
+message CancelBookingRequest {
   string booking_id = 1;
   optional string reason = 2;
 }
+
